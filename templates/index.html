@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Intelligence Pro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <div>
+                <h2>RETAIL<span>IQ</span></h2>
+                <small>INTELLIGENCE PLATFORM</small>
+            </div>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="analytics">
+                <span>▥</span> Sales Analytics
+            </a>
+
+            <a href="#" class="nav-link" data-page="customers">
+                <span>♧</span> Customer Insights
+            </a>
+
+            <a href="#" class="nav-link" data-page="products">
+                <span>◇</span> Product Intelligence
+            </a>
+
+            <a href="#" class="nav-link" data-page="assistant">
+                <span>✧</span> AI Assistant
+            </a>
+
+            <a href="#" class="nav-link" data-page="knowledge">
+                <span>▤</span> Knowledge Base
+            </a>
+
+            <a href="#" class="nav-link" data-page="recommendations">
+                <span>✦</span> Recommendations
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>System Online</strong>
+                    <small>All agents available</small>
+                </div>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">AI</div>
+                <div>
+                    <strong>Retail Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / <span id="current-section">Dashboard</span></div>
+                <h1 id="page-heading">Dashboard Overview</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-indicator">
+                    <span class="status-dot"></span>
+                    LIVE SYSTEM
+                </div>
+
+                <div class="top-avatar">RA</div>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-section">
+                <div>
+                    <h2>Business Intelligence Center</h2>
+                    <p>Your retail business at a glance. Powered by AI.</p>
+                </div>
+
+                <button class="primary-button" onclick="showPage('assistant')">
+                    ✧ Ask AI Assistant
+                </button>
+            </div>
+
+
+            <!-- STAT CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Revenue</span>
+                        <span class="stat-icon purple">₨</span>
+                    </div>
+                    <h2 id="total-revenue">Loading...</h2>
+                    <small>Completed sales revenue</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Orders</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+                    <h2 id="total-orders">Loading...</h2>
+                    <small>Orders in dataset</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Customer Reviews</span>
+                        <span class="stat-icon cyan">♧</span>
+                    </div>
+                    <h2 id="total-reviews">Loading...</h2>
+                    <small>Classified customer reviews</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>AI Agents</span>
+                        <span class="stat-icon green">✧</span>
+                    </div>
+                    <h2>05</h2>
+                    <small>Intelligent agents configured</small>
+                </div>
+
+            </div>
+
+
+            <!-- CONTENT GRID -->
+            <div class="dashboard-grid">
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Sales Performance</h3>
+                            <p>Monthly business revenue</p>
+                        </div>
+                        <span class="panel-tag">OVERVIEW</span>
+                    </div>
+
+                    <div class="chart-placeholder" id="sales-chart">
+                        <div class="chart-empty">
+                            <span>▥</span>
+                            <p>Sales analytics will appear here</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="panel agents-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>AI Agent Network</h3>
+                            <p>Your intelligent workforce</p>
+                        </div>
+                        <span class="online-label">● ONLINE</span>
+                    </div>
+
+                    <div class="agent-list">
+
+                        <div class="agent-item">
+                            <div class="agent-avatar purple">M</div>
+                            <div>
+                                <strong>Manager Agent</strong>
+                                <small>Task orchestration</small>
+                            </div>
+                            <span class="agent-status">Ready</span>
+                        </div>
+
+                        <div class="agent-item">
+                            <div class="agent-avatar blue">D</div>
+                            <div>
+                                <strong>Data Analyst</strong>
+                                <small>Sales intelligence</small>
+                            </div>
+                            <span class="agent-status">Ready</span>
+                        </div>
+
+                        <div class="agent-item">
+                            <div class="agent-avatar cyan">C</div>
+                            <div>
+                                <strong>Classification</strong>
+                                <small>Customer feedback</small>
+                            </div>
+                            <span class="agent-status">Ready</span>
+                        </div>
+
+                        <div class="agent-item">
+                            <div class="agent-avatar green">K</div>
+                            <div>
+                                <strong>Knowledge Agent</strong>
+                                <small>Policy intelligence</small>
+                            </div>
+                            <span class="agent-status">Ready</span>
+                        </div>
+
+                        <div class="agent-item">
+                            <div class="agent-avatar orange">R</div>
+                            <div>
+                                <strong>Recommendation</strong>
+                                <small>Business insights</small>
+                            </div>
+                            <span class="agent-status">Ready</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <div class="panel quick-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Explore your business intelligence</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button onclick="showPage('assistant')">✧ Ask AI</button>
+                    <button onclick="showPage('analytics')">▥ Sales Analysis</button>
+                    <button onclick="showPage('customers')">♧ Customer Reviews</button>
+                    <button onclick="showPage('recommendations')">✦ Get Recommendations</button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS PAGE -->
+        <section class="page" id="analytics">
+            <div class="welcome-section">
+                <div>
+                    <h2>Sales Analytics</h2>
+                    <p>Understand revenue and product performance.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Sales Intelligence</h3>
+                <p>Ask the AI Assistant to analyze monthly sales, top products and city performance.</p>
+                <button class="primary-button" onclick="askPreset('Show me monthly sales and top products')">
+                    Analyze Sales
+                </button>
+            </div>
+        </section>
+
+
+        <!-- CUSTOMER PAGE -->
+        <section class="page" id="customers">
+            <div class="welcome-section">
+                <div>
+                    <h2>Customer Intelligence</h2>
+                    <p>Understand customer feedback and complaints.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Review Classification</h3>
+                <p>Explore delivery, billing, product defects and other customer feedback.</p>
+                <button class="primary-button" onclick="askPreset('Analyze customer complaints and review categories')">
+                    Analyze Reviews
+                </button>
+            </div>
+        </section>
+
+
+        <!-- PRODUCTS PAGE -->
+        <section class="page" id="products">
+            <div class="welcome-section">
+                <div>
+                    <h2>Product Intelligence</h2>
+                    <p>Explore product revenue and quality issues.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Product Performance</h3>
+                <p>Identify top-performing products and products needing quality review.</p>
+                <button class="primary-button" onclick="askPreset('Which products have the highest defect complaints?')">
+                    Analyze Products
+                </button>
+            </div>
+        </section>
+
+
+        <!-- AI ASSISTANT PAGE -->
+        <section class="page" id="assistant">
+
+            <div class="assistant-heading">
+                <div class="ai-logo">✧</div>
+                <h2>Retail AI Assistant</h2>
+                <p>Your intelligent business research partner.</p>
+            </div>
+
+            <div class="chat-container">
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-message assistant-message">
+                        <div class="message-avatar">AI</div>
+                        <div class="message-content">
+                            <strong>Retail Intelligence AI</strong>
+                            <p>Hello! I can analyze sales, customer complaints, company policies and business recommendations. What would you like to know?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="Ask anything about your retail business..."
+                    >
+                    <button id="send-button" onclick="sendMessage()">➤</button>
+                </div>
+
+                <div class="chat-hint">
+                    AI responses are generated by your Python agent system.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- KNOWLEDGE PAGE -->
+        <section class="page" id="knowledge">
+            <div class="welcome-section">
+                <div>
+                    <h2>Company Knowledge Base</h2>
+                    <p>Search company policies and documents using AI.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Policy Intelligence</h3>
+                <p>Ask questions about returns, refunds, warranty, delivery and billing.</p>
+                <button class="primary-button" onclick="askPreset('Explain the company return and warranty policies')">
+                    Search Policies
+                </button>
+            </div>
+        </section>
+
+
+        <!-- RECOMMENDATIONS PAGE -->
+        <section class="page" id="recommendations">
+            <div class="welcome-section">
+                <div>
+                    <h2>Business Recommendations</h2>
+                    <p>Discover opportunities to improve your retail business.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>AI Business Advisor</h3>
+                <p>Get data-driven suggestions based on sales and customer feedback.</p>
+                <button class="primary-button" onclick="askPreset('Give me business recommendations based on sales and complaints')">
+                    Generate Recommendations
+                </button>
+            </div>
+        </section>
+
+
+        <footer class="footer">
+            RETAILIQ © 2026 · AI RETAIL INTELLIGENCE PLATFORM
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
