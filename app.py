@@ -3,15 +3,11 @@ from flask import Flask, request, jsonify, render_template
 from pathlib import Path
 import pandas as pd
 
-from agents.manager_agent import manager_agent
-
 app = Flask(__name__)
-
 BASE_DIR = Path(__file__).resolve().parent
 
 
 def load_csv(file_path):
-    """Load a CSV file safely."""
     path = BASE_DIR / file_path
 
     if not path.exists():
@@ -25,10 +21,6 @@ def home():
     return render_template("index.html")
 
 
-# =====================================
-# DASHBOARD API - REAL DATA
-# =====================================
-
 @app.route("/api/dashboard")
 def dashboard():
     try:
@@ -36,10 +28,6 @@ def dashboard():
         orders = load_csv("data/cleaned_orders.csv")
         reviews = load_csv("classification/classified_reviews.csv")
         monthly = load_csv("data/monthly_sales.csv")
-
-        total_revenue = float(sales["net_revenue"].sum())
-        total_orders = int(len(orders))
-        total_reviews = int(len(reviews))
 
         monthly_data = []
 
@@ -51,9 +39,9 @@ def dashboard():
 
         return jsonify({
             "success": True,
-            "total_revenue": total_revenue,
-            "total_orders": total_orders,
-            "total_reviews": total_reviews,
+            "total_revenue": float(sales["net_revenue"].sum()),
+            "total_orders": int(len(orders)),
+            "total_reviews": int(len(reviews)),
             "monthly_sales": monthly_data
         })
 
@@ -63,10 +51,6 @@ def dashboard():
             "error": str(e)
         }), 500
 
-
-# =====================================
-# AI CHAT API
-# =====================================
 
 @app.route("/api/chat", methods=["POST"])
 def chat():
@@ -79,6 +63,8 @@ def chat():
                 "success": False,
                 "error": "Please enter a question."
             }), 400
+
+        from agents.manager_agent import manager_agent
 
         answer = manager_agent(question)
 
@@ -94,30 +80,9 @@ def chat():
         }), 500
 
 
-# =====================================
-# BACKEND HEALTH CHECK
-# =====================================
-
 @app.route("/api/health")
 def health():
     return jsonify({
         "status": "online",
         "project": "AI Retail Intelligence System"
     })
-
-
-# =====================================
-# START APPLICATION
-# =====================================
-
-if __name__ == "__main__":
-    print("=" * 45)
-    print("AI RETAIL INTELLIGENCE SYSTEM")
-    print("Flask Backend Starting...")
-    print("=" * 45)
-
-    app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True
-    )
